@@ -56,21 +56,21 @@
   </tr>
 </table>
 
-<h1>تويتش صَرح — Twitch-Sarh 1.2.0</h1>
+<h1>تويتش صَرح — Twitch-Sarh 1.3.0</h1>
 
 <p dir="rtl">
   <strong>عميل سطح مكتب أصيل وفائق الخفة لمنصة Twitch على Windows 10/11 — مبني 100% بلغة البرمجة العربية «صَرح» (صفر Electron، صفر Chromium، صفر متصفح).</strong>
 </p>
 
 <p dir="ltr">
-  <sub>Native ultra-lightweight Twitch desktop client for Windows 10/11 built 100% in the Sarh programming language — zero Electron, zero Chromium, native WinHTTP HLS &amp; TLS WebSocket IRCv3.</sub>
+  <sub>Native ultra-lightweight Twitch desktop client for Windows 10/11 built 100% in the Sarh programming language — zero Electron, zero Chromium, 1:1 HiDPI ClearType UI, GDI+ HighQualityBilinear live H.264 video, pure 48kHz PCM audio, and TLS WebSocket IRCv3.</sub>
 </p>
 
 <p>
-  <a href="https://github.com/mashboh/twitch-sarh/releases/latest"><img src="https://img.shields.io/badge/Release-v1.2.0-9146FF?style=for-the-badge" alt="Release v1.2.0" /></a>
-  <img src="https://img.shields.io/badge/Live_Video-H.264_%2B_AAC_(TS_%2B_CMAF_fMP4)-E11D48?style=for-the-badge" alt="Native H.264 + AAC Live Video" />
+  <a href="https://github.com/mashboh/twitch-sarh/releases/latest"><img src="https://img.shields.io/badge/Release-v1.3.0-9146FF?style=for-the-badge" alt="Release v1.3.0" /></a>
+  <img src="https://img.shields.io/badge/Display-1:1_HiDPI_%2B_GDI%2B_60fps-E11D48?style=for-the-badge" alt="1:1 HiDPI + GDI+ 60fps" />
   <img src="https://img.shields.io/badge/RAM-17--45_MB_(Zero_Electron)-38BDF8?style=for-the-badge" alt="17-45 MB RAM" />
-  <img src="https://img.shields.io/badge/Self_Tests-40%2F40_PASS_(26%2F26_Offline)-22C55E?style=for-the-badge" alt="40/40 PASS" />
+  <img src="https://img.shields.io/badge/Self_Tests-43%2F43_PASS_(28%2F28_Offline)-22C55E?style=for-the-badge" alt="43/43 PASS" />
   <img src="https://img.shields.io/badge/License-MIT_%2F_Apache--2.0-F59E0B?style=for-the-badge" alt="Dual License" />
 </p>
 
@@ -80,9 +80,9 @@
 
 ## ✨ أبرز المزايا | Key Features
 
-- **بث فيديو حي حقيقي (`H.264` + `AAC`) بدعم كامل لـ MPEG-TS وCMAF fMP4 (`#EXT-X-MAP`)**: محرك مزدوج الخيوط (جلب مسبق في حلقة من 4 مقاطع + فك عتادي فوري عبر `Windows Media Foundation` و`WinMM`) يعمل بسلاسة على جميع قنوات Twitch بلا تقطيع أو تجميد.
-- **تبديل حقيقي ودقيق للجودات مع عرض الدقة الفعلية**: مطابقة دقيقة لجودات `1080p60 (Source / chunked)` و`720p60` و`480p` و`360p` و`audio_only` مع رسم `HALFTONE` حاد وتكبير متوازن على شاشات 4K.
-- **تصفح حيّ فوري دون تسجيل دخول**: جلب أشهر البثوث الحية والفئات عبر Twitch GraphQL في خيط خلفي غير حاجز مع دعم RFC 8216 §4.1 الكامل للروابط المطلقة والنسبية والصاعدة في قوائم HLS.
+- **بث فيديو حي عالي النقاء (`H.264` + `AAC`) بدعم `MPEG-TS` و`CMAF fMP4` (`#EXT-X-MAP`)**: رسم أصيل `1:1` بالبكسل الفيزيائي (`HiDPI ClearType` بلا ضبابية `StretchBlt`) مع تكبير فيديو عبر **GDI+ `HighQualityBilinear`** بلا تحبّب ومؤقت `1ms` لسلاسة `60 FPS`.
+- **صوت نقي 48kHz ستيريو وتحكم كامل بالصوت والسرعة**: مخرج `WinMM` بحلقة `32` خانة (`1 MB`) بدون تشويه افتراضي، مع أزرار رفع وخفض الصوت (`-` / `VOL %` / `+`) وعجلة الفأرة (`±5%`) وضاغط صوت اختياري وسرعات `1.0x–2.0x`.
+- **وضع `PiP` عائم مصغّر حقيقي فوق النوافذ + تصفح الفئات حسب التصنيف**: نافذة `PiP` مصغّرة حقيقية في زاوية الشاشة (`Always-on-Top`) قابلة للاستعادة بنقرة واحدة، وتصفية حقيقية للبثوث حسب كل فئة ولعبة عبر Twitch GraphQL.
 - **تدفقات Usher v2 HLS + حجب الإعلانات (`Swap+` / `Live VOD` / `Custom Proxy` / `Off`)**: تدوير ذكي للملفات مع منع التجميد عند وجود إعلانات `pre-roll` أو عند إيقاف الحجب.
 - **وضع الصوت فقط وتطبيع الصوت (`Audio Compressor`)**: تعطيل مسار الفيديو على مستوى Media Foundation والاكتفاء بتدفق `audio_only` مع توازن تلقائي لمستوى الصوت.
 - **دردشة IRCv3 حيّة عبر `wss://irc-ws.chat.twitch.tv:443` + رموز الطرف الثالث**: اتصال TLS WebSocket أصلي مع شارات (`HOST` / `MOD` / `VIP` / `SUB`)، وتعزيز تلقائي لتباين ألوان الأسماء، وجلب حي لرموز **`7TV` و`BetterTTV` و`FrankerFaceZ`** مع درج اختيار الرموز ومرشّح الكلمات وإخفاء المستخدمين.
@@ -115,21 +115,21 @@
 
 | المعيار | النتيجة المقاسة |
 |---|---|
-| **محرك تشغيل الفيديو والصوت الحي** | **Windows Media Foundation `H.264` + `AAC` (دعم `MPEG-TS` + `CMAF fMP4 #EXT-X-MAP`) + `WinMM`** |
-| **حجم الملف التنفيذي (`-O2 --واجهة` + `.rsrc`)** | **`493,568` بايت (`~482 KiB`)** |
-| **سرعة الرسم (`60` إطاراً @ `1440×860`)** | **`3 ms/إطار`** (`207 ms` إجمالي لـ 60 إطاراً) |
+| **محرك تشغيل الفيديو والصوت الحي** | **1:1 HiDPI ClearType + `GDI+ HighQualityBilinear` + `Media Foundation H.264/AAC` (`TS` + `CMAF fMP4`) + `WinMM` 32-Slot Ring** |
+| **حجم الملف التنفيذي (`-O2 --واجهة` + `.rsrc`)** | **`531,968` بايت (`~519.5 KiB`)** |
+| **سرعة الرسم (`60` إطاراً @ `1440×860`)** | **`3 ms/إطار`** (`207 ms` إجمالي لـ 60 إطاراً) • تكبير فيديو GDI+ `13 ms/إطار` |
 | **استقرار مقابض GDI عبر 30 إطاراً متتالياً** | **فرق `1` فقط (صفر تسريب)** |
-| **مجموعة الاختبارات المحلية الحتمية (`--اختبار-محلي`)** | **`26 / 26` نجاح (`0` فشل — صفر شبكة/خزنة، تشمل MP4 H.264 وRFC 8216)** |
-| **مجموعة الاختبارات الشاملة (`--اختبار-شامل`)** | **`40 / 40` نجاح (`0` فشل)** تشمل تباين `1920x1080` مقابل `852x480` وتبديل قناة `fMP4` حي |
+| **مجموعة الاختبارات المحلية الحتمية (`--اختبار-محلي`)** | **`28 / 28` نجاح (`0` فشل — صفر شبكة/خزنة، تشمل `144 DPI` و`PiP` و`GDI+` و`MP4 H.264` و`RFC 8216`)** |
+| **مجموعة الاختبارات الشاملة (`--اختبار-شامل`)** | **`43 / 43` نجاح (`0` فشل)** تشمل تصفية الفئات الحية وتباين `1920x1080` مقابل `852x480` وتبديل قناة `fMP4` حي |
 
 ---
 
 ## 🚀 التشغيل والاستخدام | Usage
 
-حمّل **`twitch-sarh-v1.2.0-windows-x64.exe`** من [صفحة الإصدارات (Releases)](https://github.com/mashboh/twitch-sarh/releases/latest) وشغّله مباشرة بدون تثبيت:
+حمّل **`twitch-sarh-v1.3.0-windows-x64.exe`** من [صفحة الإصدارات (Releases)](https://github.com/mashboh/twitch-sarh/releases/latest) وشغّله مباشرة بدون تثبيت:
 
 ```powershell
-.\twitch-sarh-v1.2.0-windows-x64.exe
+.\twitch-sarh-v1.3.0-windows-x64.exe
 ```
 
 ---
