@@ -2413,8 +2413,8 @@
 
 // ============================================================
 // الاختبارات الآلية المقسّمة:
-//   --اختبار-محلي : 26 اختباراً محلياً حتمياً (صفر شبكة، صفر خزنة/سجل، + MP4 H.264 + RFC 8216 HLS)
-//   --اختبار-شامل : 40 اختباراً كاملاً (26 محلي + 14 بث حي/شبكة/خزنة/تبديل جودات حقيقي)
+//   --اختبار-محلي : 28 اختباراً محلياً حتمياً (صفر شبكة/خزنة، + 144 DPI + PiP + GDI+ + MP4 H.264 + RFC 3986/8216)
+//   --اختبار-شامل : 43 اختباراً كاملاً (28 محلي + 15 بث حي/فئات/شبكة/خزنة/تبديل جودات وقنوات حقيقي)
 // ============================================================
 
 دالة اختبر_hls_وجودة_محلي(نجاح: &قابل ص64، فشل: &قابل ص64) {
@@ -2435,7 +2435,7 @@
         *نجاح += 1؛ اطبع_سطر("  [نجح 01] محلّل HLS Master M3U8 وتمييز جودات Twitch (chunked=1080p / 720p60 / 480p / 360p / audio_only)")؛
     } وإلا { *فشل += 1؛ اطبع_سطر("  [فشل 01] HLS master quality selection")؛ }
 
-    // 2. استخراج مقاطع HLS وفق RFC 8216 §4.1 (مطلق + مختلط + نسبي صرف + مسار صاعد ../ + جذري / + استعلامات ?tok=)
+    // 2. استخراج مقاطع HLS وفق RFC 3986 §5.2 وRFC 8216 §4.1 (مطلق/مختلط/نسبي/صاعد/استعلام فقط/شرطة ختامية/شرطتان + EXT-X-MAP)
     متغير قابل مح1: ص64 = 0؛
     متغير ق_مطلق = استخرج_مقاطع_hls_النظيفة("#EXTM3U\س#EXTINF:4.0,\سhttps://example.org/a.ts\س#EXTINF:4.0,\سhttps://example.org/b.ts\س#EXT-X-ENDLIST\س"، &قابل مح1)؛
     متغير قابل مح2: ص64 = 0؛
@@ -2445,11 +2445,19 @@
     متغير قابل مح4: ص64 = 0؛
     متغير ق_صاعد = استخرج_مقاطع_hls_بأساس("#EXTM3U\س#EXTINF:4.0,\س../shared/seg.ts?tok=123\س#EXTINF:4.0,\س/cdn/seg2.ts?k=v\س#EXT-X-ENDLIST\س"، "https://example.org/live/sub/index.m3u8?auth=old"، صحيح، &قابل مح4)؛
     متغير خريطة_م = استخرج_خريطة_تأسيس_hls("#EXTM3U\س#EXT-X-MAP:URI=\"../init/map.mp4?v=6\"\س#EXTINF:2.0,\سseg.mp4\س"، "https://example.org/live/sub/index.m3u8")؛
+    متغير أ_ر = "https://example.org/live/v/index.m3u8?old=7"؛
+    متغير rfc_سليم = حل_رابط_hls_نسبي(أ_ر، "?v=2") == "https://example.org/live/v/index.m3u8?v=2" و
+        حل_رابط_hls_نسبي(أ_ر، "?seq=2&lang=ar") == "https://example.org/live/v/index.m3u8?seq=2&lang=ar" و
+        حل_رابط_hls_نسبي(أ_ر، "../") == "https://example.org/live/" و
+        حل_رابط_hls_نسبي(أ_ر، "./v/") == "https://example.org/live/v/v/" و
+        حل_رابط_hls_نسبي(أ_ر، "b/..") == "https://example.org/live/v/" و
+        حل_رابط_hls_نسبي(أ_ر، "./") == "https://example.org/live/v/" و
+        حل_رابط_hls_نسبي(أ_ر، "x//y.ts") == "https://example.org/live/v/x//y.ts"؛
     إذا ق_مطلق.الطول() == 2 و ق_مختلط.الطول() == 2 و *(ق_مختلط.احصل(1)) == "https://example.org/live/clip.ts" و
        ق_نسبي.الطول() == 2 و ق_صاعد.الطول() == 2 و *(ق_صاعد.احصل(0)) == "https://example.org/live/shared/seg.ts?tok=123" و
-       *(ق_صاعد.احصل(1)) == "https://example.org/cdn/seg2.ts?k=v" و خريطة_م == "https://example.org/live/init/map.mp4?v=6" {
-        *نجاح += 1؛ اطبع_سطر("  [نجح 02] دعم RFC 8216 §4.1 الكامل (مطلق/نسبي/صاعد/استعلامات + #EXT-X-MAP fMP4)")؛
-    } وإلا { *فشل += 1؛ اطبع_سطر("  [فشل 02] RFC 8216 relative HLS URIs / EXT-X-MAP")؛ }
+       *(ق_صاعد.احصل(1)) == "https://example.org/cdn/seg2.ts?k=v" و خريطة_م == "https://example.org/live/init/map.mp4?v=6" و rfc_سليم {
+        *نجاح += 1؛ اطبع_سطر("  [نجح 02] دعم RFC 3986 §5.2 وRFC 8216 §4.1 الكامل (مطلق/نسبي/صاعد/استعلام/شرطة ختامية/شرطتان + EXT-X-MAP)")؛
+    } وإلا { *فشل += 1؛ اطبع_سطر("  [فشل 02] RFC 3986/8216 relative HLS URIs / EXT-X-MAP")؛ }
 
     // 3. مصفّي الإعلانات (مع الحجب + بدون حجب منعاً للتجميد عند وجود إعلانات pre-roll فقط)
     متغير قائمة_إع = "#EXTM3U\س#EXTINF:2.0,live\سhttps://edge/1.ts\س#EXT-X-DATERANGE:CLASS=\"twitch-stitched-ad\"\س#EXTINF:2.0,Amazon\سhttps://ad/1.ts\سhttps://ad/2.ts\س#EXT-X-DISCONTINUITY\س#EXTINF:2.0,live\سhttps://edge/2.ts\س"؛
