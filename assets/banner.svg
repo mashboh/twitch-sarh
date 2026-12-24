@@ -30,8 +30,8 @@
     <line x1="960" y1="0" x2="960" y2="280"/>
   </g>
 
-  <!-- Live Broadcast Emblem (Left) -->
-  <g transform="translate(88, 62)">
+  <!-- Live Broadcast Emblem (Left, x=64..220) -->
+  <g transform="translate(64, 62)">
     <rect x="0" y="0" width="156" height="156" rx="28" fill="#181526" stroke="#9146FF" stroke-width="2.5"/>
     <rect x="30" y="30" width="96" height="82" rx="18" fill="url(#violetBox)"/>
     <polygon points="54,110 54,132 78,110" fill="#7C3AED"/>
@@ -41,21 +41,28 @@
     <circle cx="122" cy="36" r="8" fill="#EF4444" stroke="#FFFFFF" stroke-width="2"/>
   </g>
 
-  <text x="1110" y="110" text-anchor="end" font-family="Segoe UI, Tahoma, Arial, sans-serif" font-size="54" font-weight="700" fill="url(#accent)">تويتش صَرح</text>
-  <text x="1110" y="154" text-anchor="end" font-family="Segoe UI, Tahoma, Arial, sans-serif" font-size="21" font-weight="500" fill="#F8FAFC">عميل تويتش أصيل وفائق الخفة لنظام Windows 10/11 بدون متصفح أو Electron</text>
-  <text x="1110" y="190" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#A1A1AA">Twitch-Sarh — Native WinHTTP HLS &amp; IRCv3 WebSocket • Swap+ Ad-Block • 7TV/BTTV/FFZ • Multi-Stream • Built 100% in Sarh</text>
+  <!-- Right-Aligned Header & Subtitles (generous clearance from x=220 emblem) -->
+  <text x="1132" y="106" text-anchor="end" direction="rtl" unicode-bidi="embed"
+        font-family="Segoe UI, Tahoma, Arial, sans-serif" font-size="54" font-weight="800" fill="url(#accent)">تويتش صَرح</text>
 
+  <text x="1132" y="150" text-anchor="end" direction="rtl" unicode-bidi="embed"
+        font-family="Segoe UI, Tahoma, Arial, sans-serif" font-size="21" font-weight="600" fill="#F8FAFC">عميل تويتش أصيل وفائق الخفة لنظام ويندوز بدون متصفح أو إلكترون</text>
+
+  <text x="1132" y="186" text-anchor="end" direction="ltr"
+        font-family="Segoe UI, Arial, sans-serif" font-size="14.5" fill="#A1A1AA">Twitch-Sarh — Native HLS &amp; IRCv3 WebSocket • Swap+ Ad-Block • 7TV/BTTV/FFZ • Multi-Stream • 100% Sarh</text>
+
+  <!-- 4 Clean Feature Pills (pure RTL/LTR safe text, zero bidi scrambling) -->
   <g font-family="Segoe UI, Tahoma, Arial, sans-serif" font-size="13.5" font-weight="600">
-    <rect x="938" y="218" width="172" height="32" rx="16" fill="#1C192E" stroke="#22C55E" stroke-width="1"/>
-    <text x="1024" y="239" text-anchor="middle" fill="#4ADE80">6–30 MB رام فقط</text>
+    <rect x="954" y="216" width="178" height="34" rx="17" fill="#1C192E" stroke="#22C55E" stroke-width="1.2"/>
+    <text x="1043" y="238" text-anchor="middle" fill="#4ADE80">6–30 MB RAM • 364 KiB</text>
 
-    <rect x="748" y="218" width="178" height="32" rx="16" fill="#1C192E" stroke="#9146FF" stroke-width="1"/>
-    <text x="837" y="239" text-anchor="middle" fill="#D8B4FE">حجب إعلانات + 0% GPU</text>
+    <rect x="760" y="216" width="182" height="34" rx="17" fill="#1C192E" stroke="#9146FF" stroke-width="1.2"/>
+    <text x="851" y="238" text-anchor="middle" fill="#D8B4FE">Swap+ Ad-Block • 0% GPU</text>
 
-    <rect x="556" y="218" width="180" height="32" rx="16" fill="#1C192E" stroke="#38BDF8" stroke-width="1"/>
-    <text x="646" y="239" text-anchor="middle" fill="#7DD3FC">7TV + BTTV + FFZ حي</text>
+    <rect x="572" y="216" width="176" height="34" rx="17" fill="#1C192E" stroke="#38BDF8" stroke-width="1.2"/>
+    <text x="660" y="238" text-anchor="middle" fill="#7DD3FC">7TV • BTTV • FFZ Live</text>
 
-    <rect x="366" y="218" width="178" height="32" rx="16" fill="#1C192E" stroke="#F59E0B" stroke-width="1"/>
-    <text x="455" y="239" text-anchor="middle" fill="#FDE68A">بث متعدد 6x + 26/26</text>
+    <rect x="378" y="216" width="182" height="34" rx="17" fill="#1C192E" stroke="#F59E0B" stroke-width="1.2"/>
+    <text x="469" y="238" text-anchor="middle" fill="#FDE68A">Multi-Stream 6x • 26/26</text>
   </g>
 </svg>
