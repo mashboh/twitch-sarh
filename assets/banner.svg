@@ -41,20 +41,20 @@
     <circle cx="122" cy="36" r="8" fill="#EF4444" stroke="#FFFFFF" stroke-width="2"/>
   </g>
 
-  <!-- Right-Aligned Header & Subtitles (generous clearance from x=220 emblem) -->
-  <text x="1132" y="106" text-anchor="end" direction="rtl" unicode-bidi="embed"
+  <!-- Right-Aligned Header & Subtitles (pure Arabic + text-anchor="end" without RTL flip) -->
+  <text x="1132" y="106" text-anchor="end"
         font-family="Segoe UI, Tahoma, Arial, sans-serif" font-size="54" font-weight="800" fill="url(#accent)">تويتش صَرح</text>
 
-  <text x="1132" y="150" text-anchor="end" direction="rtl" unicode-bidi="embed"
+  <text x="1132" y="150" text-anchor="end"
         font-family="Segoe UI, Tahoma, Arial, sans-serif" font-size="21" font-weight="600" fill="#F8FAFC">عميل تويتش أصيل وفائق الخفة لنظام ويندوز بدون متصفح أو إلكترون</text>
 
-  <text x="1132" y="186" text-anchor="end" direction="ltr"
+  <text x="1132" y="186" text-anchor="end"
         font-family="Segoe UI, Arial, sans-serif" font-size="14.5" fill="#A1A1AA">Twitch-Sarh — Native HLS &amp; IRCv3 WebSocket • Swap+ Ad-Block • 7TV/BTTV/FFZ • Multi-Stream • 100% Sarh</text>
 
-  <!-- 4 Clean Feature Pills (pure RTL/LTR safe text, zero bidi scrambling) -->
+  <!-- 4 Clean Feature Pills -->
   <g font-family="Segoe UI, Tahoma, Arial, sans-serif" font-size="13.5" font-weight="600">
     <rect x="954" y="216" width="178" height="34" rx="17" fill="#1C192E" stroke="#22C55E" stroke-width="1.2"/>
-    <text x="1043" y="238" text-anchor="middle" fill="#4ADE80">6–30 MB RAM • 364 KiB</text>
+    <text x="1043" y="238" text-anchor="middle" fill="#4ADE80">24–30 MB RAM • 388 KiB</text>
 
     <rect x="760" y="216" width="182" height="34" rx="17" fill="#1C192E" stroke="#9146FF" stroke-width="1.2"/>
     <text x="851" y="238" text-anchor="middle" fill="#D8B4FE">Swap+ Ad-Block • 0% GPU</text>
@@ -63,6 +63,6 @@
     <text x="660" y="238" text-anchor="middle" fill="#7DD3FC">7TV • BTTV • FFZ Live</text>
 
     <rect x="378" y="216" width="182" height="34" rx="17" fill="#1C192E" stroke="#F59E0B" stroke-width="1.2"/>
-    <text x="469" y="238" text-anchor="middle" fill="#FDE68A">Multi-Stream 6x • 26/26</text>
+    <text x="469" y="238" text-anchor="middle" fill="#FDE68A">Multi-Stream 6x • 32/32</text>
   </g>
 </svg>
