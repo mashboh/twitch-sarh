@@ -56,7 +56,7 @@
   </tr>
 </table>
 
-<h1>تويتش صَرح — Twitch-Sarh 1.1.0</h1>
+<h1>تويتش صَرح — Twitch-Sarh 1.1.1</h1>
 
 <p dir="rtl">
   <strong>عميل سطح مكتب أصيل وفائق الخفة لمنصة Twitch على Windows 10/11 — مبني 100% بلغة البرمجة العربية «صَرح» (صفر Electron، صفر Chromium، صفر متصفح).</strong>
@@ -67,7 +67,7 @@
 </p>
 
 <p>
-  <a href="https://github.com/mashboh/twitch-sarh/releases/latest"><img src="https://img.shields.io/badge/Release-v1.1.0-9146FF?style=for-the-badge" alt="Release v1.1.0" /></a>
+  <a href="https://github.com/mashboh/twitch-sarh/releases/latest"><img src="https://img.shields.io/badge/Release-v1.1.1-9146FF?style=for-the-badge" alt="Release v1.1.1" /></a>
   <img src="https://img.shields.io/badge/Live_Video-H.264_%2B_AAC_(MF)-E11D48?style=for-the-badge" alt="Native H.264 + AAC Live Video" />
   <img src="https://img.shields.io/badge/RAM-24--45_MB_(Zero_Electron)-38BDF8?style=for-the-badge" alt="24-45 MB RAM" />
   <img src="https://img.shields.io/badge/Self_Tests-36%2F36_PASS-22C55E?style=for-the-badge" alt="36/36 PASS" />
@@ -124,10 +124,10 @@
 
 ## 🚀 التشغيل والاستخدام | Usage
 
-حمّل **`twitch-sarh-v1.1.0-windows-x64.exe`** من [صفحة الإصدارات (Releases)](https://github.com/mashboh/twitch-sarh/releases/latest) وشغّله مباشرة بدون تثبيت:
+حمّل **`twitch-sarh-v1.1.1-windows-x64.exe`** من [صفحة الإصدارات (Releases)](https://github.com/mashboh/twitch-sarh/releases/latest) وشغّله مباشرة بدون تثبيت:
 
 ```powershell
-.\twitch-sarh-v1.1.0-windows-x64.exe
+.\twitch-sarh-v1.1.1-windows-x64.exe
 ```
 
 ---
