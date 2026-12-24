@@ -56,7 +56,7 @@
   </tr>
 </table>
 
-<h1>تويتش صَرح — Twitch-Sarh 1.0.1</h1>
+<h1>تويتش صَرح — Twitch-Sarh 1.1.0</h1>
 
 <p dir="rtl">
   <strong>عميل سطح مكتب أصيل وفائق الخفة لمنصة Twitch على Windows 10/11 — مبني 100% بلغة البرمجة العربية «صَرح» (صفر Electron، صفر Chromium، صفر متصفح).</strong>
@@ -67,10 +67,10 @@
 </p>
 
 <p>
-  <a href="https://github.com/mashboh/twitch-sarh/releases/latest"><img src="https://img.shields.io/badge/Release-v1.0.1-9146FF?style=for-the-badge" alt="Release v1.0.1" /></a>
-  <img src="https://img.shields.io/badge/Binary-388_KiB_Native_PE64-10B981?style=for-the-badge" alt="388 KiB Native Binary" />
-  <img src="https://img.shields.io/badge/RAM-24--30_MB_(Zero_Electron)-38BDF8?style=for-the-badge" alt="24-30 MB RAM" />
-  <img src="https://img.shields.io/badge/Self_Tests-32%2F32_PASS-22C55E?style=for-the-badge" alt="32/32 PASS" />
+  <a href="https://github.com/mashboh/twitch-sarh/releases/latest"><img src="https://img.shields.io/badge/Release-v1.1.0-9146FF?style=for-the-badge" alt="Release v1.1.0" /></a>
+  <img src="https://img.shields.io/badge/Live_Video-H.264_%2B_AAC_(MF)-E11D48?style=for-the-badge" alt="Native H.264 + AAC Live Video" />
+  <img src="https://img.shields.io/badge/RAM-24--45_MB_(Zero_Electron)-38BDF8?style=for-the-badge" alt="24-45 MB RAM" />
+  <img src="https://img.shields.io/badge/Self_Tests-36%2F36_PASS-22C55E?style=for-the-badge" alt="36/36 PASS" />
   <img src="https://img.shields.io/badge/License-MIT_%2F_Apache--2.0-F59E0B?style=for-the-badge" alt="Dual License" />
 </p>
 
@@ -80,7 +80,8 @@
 
 ## ✨ أبرز المزايا | Key Features
 
-- **تصفح حيّ فوري دون تسجيل دخول**: جلب أشهر البثوث الحية والفئات عبر Twitch GraphQL مع مصغّرات `16:9` مفكوكة مباشرة في الذاكرة عبر `WinHTTP` و`GDI+` (صفر ملفات مؤقتة على القرص).
+- **بث فيديو حي حقيقي (`H.264` + `AAC`) داخل نافذة التطبيق**: تشغيل مباشر ومتواصل لمقاطع `Usher v2 HLS (.ts)` عبر `Windows Media Foundation` و`WinMM` مع مزامنة صوت وصورة حقيقية (صفر Electron، صفر VLC، صفر ffmpeg).
+- **تصفح حيّ فوري دون تسجيل دخول**: جلب أشهر البثوث الحية والفئات عبر Twitch GraphQL في خيط خلفي غير حاجز (إقلاع فوري خلال `1 ms` بلا أي تعليق).
 - **تدفقات Usher v2 HLS + حجب الإعلانات (`Swap+` / `Live VOD` / `Custom Proxy`)**: تحليل جودات `Source / 1080p60 / 720p60 / 480p / audio_only` مع مصفّي مقاطع الإعلانات المدمجة في `M3U8` وتأخير منخفض (`Low-Latency`).
 - **وضع الصوت فقط `0% GPU` وتطبيع الصوت (`Audio Compressor`)**: استمع للبثوث عبر `audio_only` باستهلاك `0%` من كرت الشاشة مع توازن تلقائي لمستوى الصوت.
 - **دردشة IRCv3 حيّة عبر `wss://irc-ws.chat.twitch.tv:443` + رموز الطرف الثالث**: اتصال TLS WebSocket أصلي مع شارات (`HOST` / `MOD` / `VIP` / `SUB`)، وتعزيز تلقائي لتباين ألوان الأسماء، وجلب حي لرموز **`7TV` و`BetterTTV` و`FrankerFaceZ`** مع درج اختيار الرموز ومرشّح الكلمات وإخفاء المستخدمين.
@@ -113,21 +114,20 @@
 
 | المعيار | النتيجة المقاسة |
 |---|---|
-| **حجم التنفيذي الأصلي (`Windows x64 + .rsrc`)** | **`388 KiB`** (`397,312` بايت) |
+| **محرك تشغيل الفيديو والصوت الحي** | **Windows Media Foundation `H.264` + `AAC` + `WinMM` (صفر VLC/ffmpeg)** |
 | **زمن إقلاع خيط الواجهة (إقلاع غير حاجز)** | **`1 ms`** (خيط خلفي أصلي `CreateThread` — صفر تعليق) |
-| **استهلاك الذاكرة (`RAM`)** | **`24–30 MB`** مع مصغّرات 8 بثوث حية |
 | **سرعة الرسم (`60` إطاراً @ `1440×860`)** | **`4 ms/إطار`** (`240 ms` إجمالي لـ 60 إطاراً) |
 | **استقرار مقابض GDI عبر 30 إطاراً متتالياً** | **فرق `1` فقط (صفر تسريب)** |
-| **مجموعة الاختبارات والأمان والأداء (`--اختبار-شامل`)** | **`32 / 32` نجاح (`0` فشل)** تشمل Twitch GQL وUsher HLS و`wss://` و7TV/BTTV/FFZ واختبارات الأمان |
+| **مجموعة الاختبارات والأمان والأداء والبث الحي** | **`36 / 36` نجاح (`0` فشل)** تشمل فك H.264/AAC حي، ووضع `0% GPU`، والدردشة الحية |
 
 ---
 
 ## 🚀 التشغيل والاستخدام | Usage
 
-حمّل **`twitch-sarh-v1.0.1-windows-x64.exe`** من [صفحة الإصدارات (Releases)](https://github.com/mashboh/twitch-sarh/releases/latest) وشغّله مباشرة بدون تثبيت:
+حمّل **`twitch-sarh-v1.1.0-windows-x64.exe`** من [صفحة الإصدارات (Releases)](https://github.com/mashboh/twitch-sarh/releases/latest) وشغّله مباشرة بدون تثبيت:
 
 ```powershell
-.\twitch-sarh-v1.0.1-windows-x64.exe
+.\twitch-sarh-v1.1.0-windows-x64.exe
 ```
 
 ---
