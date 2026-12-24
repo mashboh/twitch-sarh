@@ -56,7 +56,7 @@
   </tr>
 </table>
 
-<h1>تويتش صَرح — Twitch-Sarh 1.0.0</h1>
+<h1>تويتش صَرح — Twitch-Sarh 1.0.1</h1>
 
 <p dir="rtl">
   <strong>عميل سطح مكتب أصيل وفائق الخفة لمنصة Twitch على Windows 10/11 — مبني 100% بلغة البرمجة العربية «صَرح» (صفر Electron، صفر Chromium، صفر متصفح).</strong>
@@ -67,10 +67,10 @@
 </p>
 
 <p>
-  <a href="https://github.com/mashboh/twitch-sarh/releases/latest"><img src="https://img.shields.io/badge/Release-v1.0.0-9146FF?style=for-the-badge" alt="Release v1.0.0" /></a>
-  <img src="https://img.shields.io/badge/Binary-364_KiB_Native_PE64-10B981?style=for-the-badge" alt="364 KiB Native Binary" />
-  <img src="https://img.shields.io/badge/RAM-6--30_MB_(Zero_Electron)-38BDF8?style=for-the-badge" alt="6-30 MB RAM" />
-  <img src="https://img.shields.io/badge/Self_Tests-26%2F26_PASS-22C55E?style=for-the-badge" alt="26/26 PASS" />
+  <a href="https://github.com/mashboh/twitch-sarh/releases/latest"><img src="https://img.shields.io/badge/Release-v1.0.1-9146FF?style=for-the-badge" alt="Release v1.0.1" /></a>
+  <img src="https://img.shields.io/badge/Binary-388_KiB_Native_PE64-10B981?style=for-the-badge" alt="388 KiB Native Binary" />
+  <img src="https://img.shields.io/badge/RAM-24--30_MB_(Zero_Electron)-38BDF8?style=for-the-badge" alt="24-30 MB RAM" />
+  <img src="https://img.shields.io/badge/Self_Tests-32%2F32_PASS-22C55E?style=for-the-badge" alt="32/32 PASS" />
   <img src="https://img.shields.io/badge/License-MIT_%2F_Apache--2.0-F59E0B?style=for-the-badge" alt="Dual License" />
 </p>
 
@@ -113,20 +113,21 @@
 
 | المعيار | النتيجة المقاسة |
 |---|---|
-| **حجم التنفيذي الأصلي (`Windows x64 + .rsrc`)** | **`364.5 KiB`** (`373,248` بايت) |
-| **استهلاك الذاكرة (`RAM`)** | **`6 MB`** عند البدء / **`23–30 MB`** مع مصغّرات 8 بثوث حية |
-| **زمن رسم جميع الشاشات الـ 6 (`1280×780`)** | **`43 ms`** (متوسط `~7 ms` لكل شاشة) |
+| **حجم التنفيذي الأصلي (`Windows x64 + .rsrc`)** | **`388 KiB`** (`397,312` بايت) |
+| **زمن إقلاع خيط الواجهة (إقلاع غير حاجز)** | **`1 ms`** (خيط خلفي أصلي `CreateThread` — صفر تعليق) |
+| **استهلاك الذاكرة (`RAM`)** | **`24–30 MB`** مع مصغّرات 8 بثوث حية |
+| **سرعة الرسم (`60` إطاراً @ `1440×860`)** | **`4 ms/إطار`** (`240 ms` إجمالي لـ 60 إطاراً) |
 | **استقرار مقابض GDI عبر 30 إطاراً متتالياً** | **فرق `1` فقط (صفر تسريب)** |
-| **مجموعة الاختبارات الآلية الشاملة** | **`26 / 26` نجاح (`0` فشل)** تشمل Twitch GQL وUsher HLS و`wss://` و7TV/BTTV/FFZ |
+| **مجموعة الاختبارات والأمان والأداء (`--اختبار-شامل`)** | **`32 / 32` نجاح (`0` فشل)** تشمل Twitch GQL وUsher HLS و`wss://` و7TV/BTTV/FFZ واختبارات الأمان |
 
 ---
 
 ## 🚀 التشغيل والاستخدام | Usage
 
-حمّل **`twitch-sarh-v1.0.0-windows-x64.exe`** من [صفحة الإصدارات (Releases)](https://github.com/mashboh/twitch-sarh/releases/latest) وشغّله مباشرة بدون تثبيت:
+حمّل **`twitch-sarh-v1.0.1-windows-x64.exe`** من [صفحة الإصدارات (Releases)](https://github.com/mashboh/twitch-sarh/releases/latest) وشغّله مباشرة بدون تثبيت:
 
 ```powershell
-.\twitch-sarh-v1.0.0-windows-x64.exe
+.\twitch-sarh-v1.0.1-windows-x64.exe
 ```
 
 ---
