@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" width="1200" height="280" role="img" aria-label="تويتش صَرح 1.0 — Twitch-Sarh 1.0">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0E0E10"/>
+      <stop offset="55%" stop-color="#19142B"/>
+      <stop offset="100%" stop-color="#0E0E10"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#9146FF"/>
+      <stop offset="52%" stop-color="#C084FC"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <linearGradient id="violetBox" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A855F7"/>
+      <stop offset="100%" stop-color="#6D28D9"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="280" rx="20" fill="url(#bg)"/>
+  <rect x="1.5" y="1.5" width="1197" height="277" rx="19" fill="none" stroke="#312E48" stroke-width="2"/>
+  <rect x="0" y="274" width="1200" height="6" rx="3" fill="url(#accent)"/>
+
+  <g stroke="#26203C" stroke-width="1" opacity="0.5">
+    <line x1="0" y1="70" x2="1200" y2="70"/>
+    <line x1="0" y1="140" x2="1200" y2="140"/>
+    <line x1="0" y1="210" x2="1200" y2="210"/>
+    <line x1="240" y1="0" x2="240" y2="280"/>
+    <line x1="480" y1="0" x2="480" y2="280"/>
+    <line x1="720" y1="0" x2="720" y2="280"/>
+    <line x1="960" y1="0" x2="960" y2="280"/>
+  </g>
+
+  <!-- Live Broadcast Emblem (Left) -->
+  <g transform="translate(88, 62)">
+    <rect x="0" y="0" width="156" height="156" rx="28" fill="#181526" stroke="#9146FF" stroke-width="2.5"/>
+    <rect x="30" y="30" width="96" height="82" rx="18" fill="url(#violetBox)"/>
+    <polygon points="54,110 54,132 78,110" fill="#7C3AED"/>
+    <rect x="44" y="44" width="68" height="52" rx="10" fill="#0E0E10"/>
+    <rect x="63" y="57" width="9" height="26" rx="3" fill="#C084FC"/>
+    <rect x="84" y="57" width="9" height="26" rx="3" fill="#C084FC"/>
+    <circle cx="122" cy="36" r="8" fill="#EF4444" stroke="#FFFFFF" stroke-width="2"/>
+  </g>
+
+  <text x="1110" y="110" text-anchor="end" font-family="Segoe UI, Tahoma, Arial, sans-serif" font-size="54" font-weight="700" fill="url(#accent)">تويتش صَرح</text>
+  <text x="1110" y="154" text-anchor="end" font-family="Segoe UI, Tahoma, Arial, sans-serif" font-size="21" font-weight="500" fill="#F8FAFC">عميل تويتش أصيل وفائق الخفة لنظام Windows 10/11 بدون متصفح أو Electron</text>
+  <text x="1110" y="190" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#A1A1AA">Twitch-Sarh — Native WinHTTP HLS &amp; IRCv3 WebSocket • Swap+ Ad-Block • 7TV/BTTV/FFZ • Multi-Stream • Built 100% in Sarh</text>
+
+  <g font-family="Segoe UI, Tahoma, Arial, sans-serif" font-size="13.5" font-weight="600">
+    <rect x="938" y="218" width="172" height="32" rx="16" fill="#1C192E" stroke="#22C55E" stroke-width="1"/>
+    <text x="1024" y="239" text-anchor="middle" fill="#4ADE80">6–30 MB رام فقط</text>
+
+    <rect x="748" y="218" width="178" height="32" rx="16" fill="#1C192E" stroke="#9146FF" stroke-width="1"/>
+    <text x="837" y="239" text-anchor="middle" fill="#D8B4FE">حجب إعلانات + 0% GPU</text>
+
+    <rect x="556" y="218" width="180" height="32" rx="16" fill="#1C192E" stroke="#38BDF8" stroke-width="1"/>
+    <text x="646" y="239" text-anchor="middle" fill="#7DD3FC">7TV + BTTV + FFZ حي</text>
+
+    <rect x="366" y="218" width="178" height="32" rx="16" fill="#1C192E" stroke="#F59E0B" stroke-width="1"/>
+    <text x="455" y="239" text-anchor="middle" fill="#FDE68A">بث متعدد 6x + 26/26</text>
+  </g>
+</svg>
