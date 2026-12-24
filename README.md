@@ -113,31 +113,20 @@
 
 | المعيار | النتيجة المقاسة |
 |---|---|
-| **حجم التنفيذي الرسومي (`Windows x64 GUI + .rsrc`)** | **`364.5 KiB`** (`373,248` بايت) |
-| **حجم التنفيذي للسطر الأوامر (`CLI`)** | **`342.0 KiB`** (`350,208` بايت) |
+| **حجم التنفيذي الأصلي (`Windows x64 + .rsrc`)** | **`364.5 KiB`** (`373,248` بايت) |
 | **استهلاك الذاكرة (`RAM`)** | **`6 MB`** عند البدء / **`23–30 MB`** مع مصغّرات 8 بثوث حية |
 | **زمن رسم جميع الشاشات الـ 6 (`1280×780`)** | **`43 ms`** (متوسط `~7 ms` لكل شاشة) |
 | **استقرار مقابض GDI عبر 30 إطاراً متتالياً** | **فرق `1` فقط (صفر تسريب)** |
-| **مجموعة الاختبارات الآلية الشاملة (`--اختبار-شامل`)** | **`26 / 26` نجاح (`0` فشل)** تشمل Twitch GQL وUsher HLS و`wss://` و7TV/BTTV/FFZ |
+| **مجموعة الاختبارات الآلية الشاملة** | **`26 / 26` نجاح (`0` فشل)** تشمل Twitch GQL وUsher HLS و`wss://` و7TV/BTTV/FFZ |
 
 ---
 
 ## 🚀 التشغيل والاستخدام | Usage
 
-حمّل الملف التنفيذي الجاهز من [صفحة الإصدارات (Releases)](https://github.com/mashboh/twitch-sarh/releases/latest) وشغّله مباشرة بدون تثبيت:
+حمّل **`twitch-sarh-v1.0.0-windows-x64.exe`** من [صفحة الإصدارات (Releases)](https://github.com/mashboh/twitch-sarh/releases/latest) وشغّله مباشرة بدون تثبيت:
 
 ```powershell
-# تشغيل واجهة سطح المكتب (GUI)
 .\twitch-sarh-v1.0.0-windows-x64.exe
-
-# أوامر سطر الأوامر (CLI)
-.\twitch-sarh-cli-v1.0.0-windows-x64.exe top               # أشهر البثوث الحية الآن
-.\twitch-sarh-cli-v1.0.0-windows-x64.exe categories        # أشهر الفئات والألعاب
-.\twitch-sarh-cli-v1.0.0-windows-x64.exe hls <channel>     # فحص جودات Usher v2 HLS و audio_only
-.\twitch-sarh-cli-v1.0.0-windows-x64.exe emotes            # جلب إحصاءات 7TV / BTTV / FFZ الحية
-.\twitch-sarh-cli-v1.0.0-windows-x64.exe chat <channel>    # قراءة الدردشة الحية عبر TLS WebSocket
-.\twitch-sarh-cli-v1.0.0-windows-x64.exe doctor            # تشخيص البيئة واستهلاك الذاكرة
-.\twitch-sarh-cli-v1.0.0-windows-x64.exe --اختبار-شامل     # تشغيل جميع الاختبارات الـ 26
 ```
 
 ---
@@ -145,12 +134,8 @@
 ## 🛠️ البناء من المصدر بلغة «صَرح» | Build from Source
 
 ```powershell
-# بناء النسخة الرسومية الأصلية (صفر NASM / صفر GCC / صفر Rust)
+# بناء النسخة الأصلية (صفر NASM / صفر GCC / صفر Rust)
 صرح_ذاتي.exe بناء -O2 --واجهة تويتش_صرح.صرح -o twitch-sarh.exe
-
-# بناء نسخة سطر الأوامر وتشغيل الاختبار الشامل
-صرح_ذاتي.exe بناء -O2 تويتش_صرح.صرح -o twitch-sarh-cli.exe
-.\twitch-sarh-cli.exe --اختبار-شامل
 ```
 
 ---
